@@ -1,8 +1,8 @@
 # Reproduce the public analysis on CPU
 
-This repository reproduces numerical aggregation and figures from published
-terminal labels. It does not reproduce PPO training, observation construction,
-physics experiments or the private supported-traversal detector.
+Use these tools to reconstruct the study's tables and figures from its published
+terminal labels. The original PPO training, simulator and supported-traversal
+detector are separate from this CPU analysis.
 
 ## Install, verify, render
 
@@ -19,18 +19,17 @@ python -B -m unittest discover -s tests -v
 python -B scripts/render_figures.py --tables tables --output outputs/reproduced-figures
 ```
 
-The rendering output leaf must not exist. No command here imports a model,
-starts a simulator, contacts hardware or needs private files. No dependency
-installation or GitHub workflow execution was performed during V4 preparation.
-The current verifier uses only the standard library.
+Choose a rendering output directory that does not yet exist. The verifier runs
+with the Python standard library; figure generation uses NumPy and Matplotlib.
 
-## What the current verifier proves
+<a id="what-the-current-verifier-proves"></a>
+
+## How the results are checked
 
 `verify_current.py` checks the scientific file set and SHA256 values in
-`provenance/scientific_assets_v4.json`. These were selected from the retained
-public layout receipt, with the renderer and historical verification snapshots
-also sealed. Missing/corrupt/extra scientific files are reported individually.
-Later README and citation edits are outside this scientific inventory.
+`provenance/scientific_assets_v4.json`. The inventory includes the report, numerical assets, renderer and historical
+verification snapshots. The verifier reports missing, changed or unexpected
+scientific files. README and citation edits are outside that inventory.
 
 It then independently aggregates the 6,912 published first-episode records and
 compares all numerical fields in 396 endpoint cohorts, 216 fixture rows, nine
@@ -46,9 +45,8 @@ python -B scripts/reduce_records.py --tables tables
 
 The reducer validates the complete policy × suite × evaluation seed × environment
 bank, environment-to-task indexing, finite metrics, terminal categories and
-stored milestone consistency. See [reduction rules](REDUCTION_RULES.md). It reads
-existing terminal labels; these are **not physical-contact** truth reobserved
-from trajectories. First-foot event times and force histories are not available.
+stored milestone consistency. See [reduction rules](REDUCTION_RULES.md). It aggregates the stored terminal labels rather than re-evaluating trajectories
+or contact forces. First-foot event times and force histories are unavailable.
 
 ## Units and replication
 
@@ -61,7 +59,7 @@ Two evaluation seeds (173, 271) supply 16 first episodes per fixture per seed.
 Each policy/suite has 768 records across 24 fixtures. The learning comparison is
 one matched training-seed-73 pair; evaluation seeds are not independent training
 replications. Native fixtures use seven 10.5 cm risers, distinct from the explicit
-16/18 cm fixtures. Historical counts and their original contract are unchanged.
+16/18 cm fixtures.
 
 ## Historical snapshots and rendering limits
 
@@ -79,5 +77,5 @@ passed at commit `26670a717132ab7b4e2e361b07e1f78091c00253`, verifying
 the current integrity/reduction command and the 14-test CPU suite. This does not
 validate training or physics execution.
 
-The [identity appendix](POLICY_IDENTITY_MAPPING.md) retains original checkpoint
-and experiment identifiers; it grants no access to or rights over those files.
+The [identity appendix](POLICY_IDENTITY_MAPPING.md) explains the checkpoint and
+experiment identifiers used in the report.

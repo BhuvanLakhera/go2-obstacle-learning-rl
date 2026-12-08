@@ -3,45 +3,44 @@
 **Bhuvan Lakhera and Deepan Muthirayan**
 Technical report · v1.1.0 · 2026
 
-**Why does one blind locomotion policy acquire difficult obstacle skills while
-another struggles under the same training budget?** We studied this by changing
-how training experience was allocated across a shared set of locomotion tasks,
-then measuring climbing and ordinary locomotion together.
+**How should a blind quadruped divide its practice between walking and difficult
+climbs?** We compared two ways to sample training tasks and measured how each
+affected obstacle traversal and ordinary locomotion.
 
 ## Principal result
 
 <img src="figures/01_high_completion.png" width="900" alt="Historical nominal 16–18 cm completions: Fixed-Mixture Policy 117/128, Adaptive-Frontier Policy 47/128, Pretrained Reference 1/128">
 
-*Original detector-defined completion comparison. The two continuation arms share a training budget; the historical pretrained reference is not an equal-budget control.*
+*Simulated obstacle completions scored by an automated traversal detector. The pretrained reference did not receive the additional training budget.*
 
-| Historical nominal 16–18 cm evaluation | Detector-defined completions |
+| Nominal simulated 16–18 cm evaluation | Detector-defined completions |
 |---|---:|
 | Fixed-Mixture Policy | **117/128 · 91.4%** |
 | Adaptive-Frontier Policy | **47/128 · 36.7%** |
 | Pretrained Reference | **1/128 · 0.8%** |
 
-A policy trained using a fixed task mixture completed **31/32 isolated 18 cm steps** and **25/32 three-riser
-18 cm staircases**. This is one matched training-seed pair, evaluated with two
-seeds. The pretrained reference is historical, not an equal-budget control.
+The fixed-sampling policy completed **31/32 isolated 18 cm steps** and **25/32
+three-riser 18 cm staircases**. Each approach used one training seed and two
+evaluation seeds.
 
 ## What we compared
 
-Both continuations started from the same prior, used the same task bank and reward,
-and received **131,072,000 environment transitions**. One used a fixed
-retention/ascent mixture; the other used a specified competence-frontier adaptive
-sampler. The comparison tests that allocation choice in this setting, not a new
-curriculum algorithm or a universal ranking of fixed and adaptive sampling.
+Both approaches started from the same pretrained policy, used the same task bank
+and reward, and received **131,072,000 environment transitions**. Fixed sampling
+kept preset practice shares for walking and climbing. The competence-frontier
+adaptive sampler changed those shares using estimated task competence. We compare
+these two strategies under the same training conditions.
 
 The fixed run received approximately **13.1× as many assignments** and **17.1× as
-much environment-time** on the two hardest explicit training tasks. This difference
-accompanied better acquisition, but the experiment does not isolate exposure as
-the cause. The report retains task-level cases where adaptive sampling did better.
+much environment-time** on the two hardest explicit training tasks. This allocation accompanied better climbing performance overall, but the study
+does not establish that extra exposure caused the improvement. Adaptive sampling
+also performed better on some terrains.
 
 ## Acquisition came with retention costs
 
-Climbing completions alone did not describe the policy. On nominal ordinary tasks,
-all three policies reached the horizon in 416/416 episodes, yet their tracking and
-motion costs differed:
+A policy that learns harder climbs should still be able to walk on ordinary
+terrain. All three policies lasted for the full test duration in 416/416 nominal
+ordinary-task episodes, but their tracking and motion-related metrics differed:
 
 | Ordinary-task episode means | Pretrained Reference | Fixed-Mixture Policy | Adaptive-Frontier Policy |
 |---|---:|---:|---:|
@@ -49,11 +48,11 @@ motion costs differed:
 | Mean squared raw action increment | 0.11027 | 0.13066 | 0.11859 |
 | Mean squared applied torque (Nm²) | 21.61225 | 22.58649 | 19.05370 |
 
-The Fixed-Mixture Policy's action-change proxy was about 18.5% above the reference, while
-slippery-terrain retention also exposed costs. Squared torque and raw action
-increments are simulation proxies, not measured energy or hardware wear.
-The lesson is to examine acquisition and retention together; more difficult
-exposure is useful only if the policy learns the task.
+The fixed-sampling policy had about 18.5% higher mean squared action increments
+than the pretrained reference, and ordinary-task performance on slippery terrain
+also changed. Squared torque and action increments describe simulated effort and
+action variation; they do not measure electrical energy or hardware wear. We
+therefore evaluate new obstacle skills alongside previously learned locomotion.
 
 ## Watch the behavior
 
@@ -61,9 +60,10 @@ exposure is useful only if the policy learns the task.
 |---|---|
 | [![Blind high-obstacle locomotion policy climbing stairs in simulation](media/fixed-mixture-stair-climb.gif)](media/fixed-mixture-stair-climb.mp4) | [![Historical reference attempting stairs in simulation](media/pretrained-reference-stair-attempt.gif)](media/pretrained-reference-stair-attempt.mp4) |
 
-Click a preview for the full recording. The configured 28 cm scenes are qualitative
-illustrations, not extra benchmark episodes or matched video trials. The measured
-comparison above remains the original 16–18 cm evaluation.
+Click either preview to watch the full video. The staircase scenes are configured
+at 28 cm; these qualitative demonstrations are distinct from the 16–18 cm
+benchmark. The right-hand video shows the pretrained reference, not the adaptive
+policy.
 [Recording context](media/README.md).
 
 ## Read the report and verify the published analysis
@@ -73,10 +73,11 @@ comparison above remains the original 16–18 cm evaluation.
 - [Original per-task results and figures](#figures).
 - [Policy identities](docs/POLICY_IDENTITY_MAPPING.md) and [related work](references.bib).
 
-The included tools regenerate figures and check the published numerical assets.
-They do not reproduce PPO training, run a policy or launch a simulator. The
+The analysis scripts reconstruct the numerical results from published terminal
+records and regenerate the figures on CPU. For the original training and hardware
+workflow, the
 [engineering showcase](https://github.com/BhuvanLakhera/go2-rl-locomotion)
-describes the wider locomotion pipeline and physical robot work.
+covers the wider locomotion pipeline and physical robot experiments.
 
 ## Figures
 
@@ -91,11 +92,10 @@ describes the wider locomotion pipeline and physical robot work.
 
 ## Scope and citation
 
-Completion uses the original supported-traversal detector; independent contact
-or visual ground truth was not established. One continuation-training seed cannot
-estimate learning reliability across seeds. The study includes no completed
-reward-OFF ablation or hardware-transfer evaluation. The full report explains
-these limits and the original evaluation contract.
+The traversal detector scores completion in simulation. Independent contact or
+visual validation was unavailable, and additional training seeds are needed to
+measure learning reliability. A reward-OFF ablation and hardware-transfer
+evaluation remain open research questions. See the report for the full methods.
 
 **Bhuvan Lakhera and Deepan Muthirayan (2026).** *Experience Allocation and
 Acquisition–Retention Trade-offs in Blind Quadruped Obstacle Learning.*
@@ -103,16 +103,16 @@ Technical report v1.1.0; not a peer-reviewed conference publication.
 [Original release](https://github.com/BhuvanLakhera/go2-obstacle-learning-rl/releases/tag/v1.1.0) ·
 [CITATION.cff](CITATION.cff).
 
-The original report, figures, tables and release remain unchanged. Manuscript,
-figures and numerical tables retain **CC BY 4.0**; supporting plotting/verification
-code retains **MIT**. [File-scoped licensing](LICENSE.md).
+The report, figures and numerical tables are available under **CC BY 4.0**; the
+analysis and plotting code is available under **MIT**. [File-scoped licensing](LICENSE.md).
 
 ## Inspect and reproduce the analysis
 
 The public [record reducer](scripts/reduce_records.py),
 [current verifier](scripts/verify_current.py) and [tests](tests/test_analysis.py)
-reconstruct detector-label aggregates and check the unchanged scientific assets.
-They reproduce analysis and figures, not PPO training or physical-contact truth.
+reconstruct the reported results and verify the scientific files. The repository
+contains analysis code and data, rather than the PPO training implementation or
+a simulator.
 
 ```bash
 python -B scripts/verify_current.py

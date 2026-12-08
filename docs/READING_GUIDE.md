@@ -1,9 +1,9 @@
 # Read the report and check its analysis
 
-Start with the research question and methods in the
-[technical report](../TECHNICAL_REPORT.md), then compare the completion,
-training-exposure and ordinary-locomotion figures. The published tables preserve
-per-task results and counterexamples as well as aggregate outcomes.
+The [technical report](../TECHNICAL_REPORT.md) explains the training comparison.
+Read the completion, task-exposure and ordinary-locomotion figures together to
+understand where climbing improved and where walking changed. The tables also
+show results for individual terrains.
 
 ## What can be reproduced here
 
@@ -21,7 +21,9 @@ or a simulator. Different plotting-library versions may produce different image
 bytes even when the data agree. See the original
 [analysis reproduction notes](REPRODUCIBILITY.md) for units and aggregation.
 
-## Verify the unchanged scientific assets
+<a id="verify-the-unchanged-scientific-assets"></a>
+
+## Reproduce the numerical analysis
 
 From the repository root:
 
@@ -30,10 +32,9 @@ python3 -B scripts/verify_current.py
 python3 -B -m unittest discover -s tests -v
 ```
 
-The supported verifier checks scientific hashes and reconstructs 639 summary rows
-from the public terminal records. See [setup and scope](REPRODUCIBILITY.md) and
-[reduction rules](REDUCTION_RULES.md). Historical whole-tree receipts and their
-checker remain unchanged; they describe earlier presentation snapshots.
+The verifier checks the scientific files and reconstructs 639 summary rows
+from the published terminal records. See [setup and scope](REPRODUCIBILITY.md)
+and [reduction rules](REDUCTION_RULES.md) for the analysis method.
 
 ## Reading the results
 
@@ -47,6 +48,6 @@ torque is in Nm², and squared raw-action increments use raw action units².
 Episode means are averaged equally; exposure time is environment-time, not wall
 clock time. Cumulative training outcomes are not held-out learning curves.
 
-The current README is an introduction to the same study. It changes neither the
-original v1.1.0 report nor its numerical results. The policies, raw experiment logs
-and training implementation are not distributed by this report repository.
+This repository provides the report, terminal records and analysis tools.
+Trained policies, raw experiment logs and the training implementation are not
+included.
