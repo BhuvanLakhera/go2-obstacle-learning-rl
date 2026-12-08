@@ -3,6 +3,8 @@
 **Bhuvan Lakhera and Deepan Muthirayan**
 Technical report · v1.1.0 · 2026
 
+[Research overview and figures](https://bhuvanlakhera.github.io/projects/quadruped/evaluation.html) · [Technical report](TECHNICAL_REPORT.md)
+
 **How should a blind quadruped divide its practice between walking and difficult
 climbs?** We compared two ways to sample training tasks and measured how each
 affected obstacle traversal and ordinary locomotion.
