@@ -20,7 +20,7 @@ or a contradiction of the author's later configuration clarification. The new
 layout receipt is separate; old scientific evidence is not rewritten to make its
 paths match a newer presentation. Its checksum inventory excludes only itself
 and Git's own metadata. Run `python3 scripts/verify_public.py` from the repository
-root to verify the current layout.
+root of the historical layout snapshot for an exact-layout check. On the current branch, run `python3 scripts/verify_current.py` to verify the scientific inventory.
 
 ## Repository identity
 
