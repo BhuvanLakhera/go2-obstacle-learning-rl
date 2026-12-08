@@ -45,8 +45,8 @@ python -B scripts/reduce_records.py --tables tables
 
 The reducer validates the complete policy × suite × evaluation seed × environment
 bank, environment-to-task indexing, finite metrics, terminal categories and
-stored milestone consistency. See [reduction rules](REDUCTION_RULES.md). It aggregates the stored terminal labels rather than re-evaluating trajectories
-or contact forces. First-foot event times and force histories are unavailable.
+stored milestone consistency. See [reduction rules](REDUCTION_RULES.md). The analysis uses stored terminal labels, not physical-contact measurements
+reconstructed from trajectories. First-foot event times and force histories are unavailable.
 
 ## Units and replication
 
