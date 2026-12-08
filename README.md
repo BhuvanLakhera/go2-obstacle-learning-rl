@@ -9,13 +9,13 @@ Technical report · v1.1.0 · 2026
 climbs?** We compared two ways to sample training tasks and measured how each
 affected obstacle traversal and ordinary locomotion.
 
-## Principal result
+## High-obstacle results
 
 <img src="figures/01_high_completion.png" width="900" alt="Historical nominal 16–18 cm completions: Fixed-Mixture Policy 117/128, Adaptive-Frontier Policy 47/128, Pretrained Reference 1/128">
 
 *Simulated obstacle completions scored by an automated traversal detector. The pretrained reference did not receive the additional training budget.*
 
-| Nominal simulated 16–18 cm evaluation | Detector-defined completions |
+| Nominal simulated 16–18 cm evaluation | Completed traversals (automated detector) |
 |---|---:|
 | Fixed-Mixture Policy | **117/128 · 91.4%** |
 | Adaptive-Frontier Policy | **47/128 · 36.7%** |
@@ -38,7 +38,7 @@ much environment-time** on the two hardest explicit training tasks. This allocat
 does not establish that extra exposure caused the improvement. Adaptive sampling
 also performed better on some terrains.
 
-## Acquisition came with retention costs
+## Learning harder climbs while retaining walking
 
 A policy that learns harder climbs should still be able to walk on ordinary
 terrain. All three policies lasted for the full test duration in 416/416 nominal
@@ -58,7 +58,7 @@ therefore evaluate new obstacle skills alongside previously learned locomotion.
 
 ## Watch the behavior
 
-| Blind high-obstacle locomotion policy · simulation | Historical-reference attempt |
+| Blind high-obstacle locomotion policy · simulation | Pretrained reference attempt |
 |---|---|
 | [![Blind high-obstacle locomotion policy climbing stairs in simulation](media/fixed-mixture-stair-climb.gif)](media/fixed-mixture-stair-climb.mp4) | [![Historical reference attempting stairs in simulation](media/pretrained-reference-stair-attempt.gif)](media/pretrained-reference-stair-attempt.mp4) |
 
@@ -66,7 +66,7 @@ Click either preview to watch the full video. The staircase scenes are configure
 at 28 cm; these qualitative demonstrations are distinct from the 16–18 cm
 benchmark. The right-hand video shows the pretrained reference, not the adaptive
 policy.
-[Recording context](media/README.md).
+[Recording details](media/README.md).
 
 ## Read the report and verify the published analysis
 
@@ -78,7 +78,7 @@ policy.
 The analysis scripts reconstruct the numerical results from published terminal
 records and regenerate the figures on CPU. For the original training and hardware
 workflow, the
-[engineering showcase](https://github.com/BhuvanLakhera/go2-rl-locomotion)
+[Go2 RL Locomotion](https://github.com/BhuvanLakhera/go2-rl-locomotion)
 covers the wider locomotion pipeline and physical robot experiments.
 
 ## Figures
@@ -92,7 +92,7 @@ covers the wider locomotion pipeline and physical robot experiments.
 | What happened to ordinary locomotion? | [Acquisition–retention](figures/05_acquisition_retention.png) |
 | Where did the aggregate ranking reverse? | [Per-fixture counterexamples](figures/06_fixture_counterexamples.png) |
 
-## Scope and citation
+## Experimental scope and citation
 
 The traversal detector scores completion in simulation. Independent contact or
 visual validation was unavailable, and additional training seeds are needed to
@@ -123,5 +123,4 @@ python -B -m unittest discover -s tests -v
 
 [Installation and figure command](docs/REPRODUCIBILITY.md) ·
 [Reduction rules and limits](docs/REDUCTION_RULES.md) ·
-[CPU workflow](.github/workflows/cpu-analysis.yml) — [verified passing run](https://github.com/BhuvanLakhera/go2-obstacle-learning-rl/actions/runs/43008976023)
-on commit `26670a717132ab7b4e2e361b07e1f78091c00253`.
+[Automated CPU analysis checks](https://github.com/BhuvanLakhera/go2-obstacle-learning-rl/actions/workflows/cpu-analysis.yml) · [Passing run](https://github.com/BhuvanLakhera/go2-obstacle-learning-rl/actions/runs/48140277787) on commit `cb40bd4`.
