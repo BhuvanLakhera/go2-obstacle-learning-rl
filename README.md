@@ -75,7 +75,7 @@ comparison above remains the original 16–18 cm evaluation.
 
 The included tools regenerate figures and check the published numerical assets.
 They do not reproduce PPO training, run a policy or launch a simulator. The
-[engineering showcase](https://github.com/Bhuvanlakhera23/go2-rl-locomotion)
+[engineering showcase](https://github.com/BhuvanLakhera/go2-rl-locomotion)
 describes the wider locomotion pipeline and physical robot work.
 
 ## Figures
@@ -100,7 +100,7 @@ these limits and the original evaluation contract.
 **Bhuvan Lakhera and Deepan Muthirayan (2026).** *Experience Allocation and
 Acquisition–Retention Trade-offs in Blind Quadruped Obstacle Learning.*
 Technical report v1.1.0; not a peer-reviewed conference publication.
-[Original release](https://github.com/Bhuvanlakhera23/go2-obstacle-learning-rl/releases/tag/v1.1.0) ·
+[Original release](https://github.com/BhuvanLakhera/go2-obstacle-learning-rl/releases/tag/v1.1.0) ·
 [CITATION.cff](CITATION.cff).
 
 The original report, figures, tables and release remain unchanged. Manuscript,
@@ -121,5 +121,5 @@ python -B -m unittest discover -s tests -v
 
 [Installation and figure command](docs/REPRODUCIBILITY.md) ·
 [Reduction rules and limits](docs/REDUCTION_RULES.md) ·
-[CPU workflow](.github/workflows/cpu-analysis.yml) — [verified passing run](https://github.com/Bhuvanlakhera23/go2-obstacle-learning-rl/actions/runs/43008976023)
+[CPU workflow](.github/workflows/cpu-analysis.yml) — [verified passing run](https://github.com/BhuvanLakhera/go2-obstacle-learning-rl/actions/runs/43008976023)
 on commit `26670a717132ab7b4e2e361b07e1f78091c00253`.

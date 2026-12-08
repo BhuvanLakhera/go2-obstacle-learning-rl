@@ -29,8 +29,8 @@ The repository is renamed in place from `quadruped-experience-allocation` to
 `go2-obstacle-learning-rl`, not recreated or transferred. Local directory naming
 does not affect the public repository identity.
 
-- Current repository: https://github.com/Bhuvanlakhera23/go2-obstacle-learning-rl
-- Current canonical original-release URL: https://github.com/Bhuvanlakhera23/go2-obstacle-learning-rl/releases/tag/v1.1.0
+- Current repository: https://github.com/BhuvanLakhera/go2-obstacle-learning-rl
+- Current canonical original-release URL: https://github.com/BhuvanLakhera/go2-obstacle-learning-rl/releases/tag/v1.1.0
 - Historical original-release URL: https://github.com/Bhuvanlakhera23/quadruped-experience-allocation/releases/tag/v1.1.0
 
 The original release/tag is not moved, recreated or repackaged. Its commit stays

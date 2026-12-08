@@ -74,7 +74,7 @@ those receipts to make that old whole-tree check pass.
 The original renderer remains byte-preserved. It reads only packaged tables and
 writes a fresh directory with six PNG/SVG pairs and provenance. Cross-platform
 image-byte identity is not promised; source tables, units and labels are checked.
-The [CPU CI run](https://github.com/Bhuvanlakhera23/go2-obstacle-learning-rl/actions/runs/43008976023)
+The [CPU CI run](https://github.com/BhuvanLakhera/go2-obstacle-learning-rl/actions/runs/43008976023)
 passed at commit `26670a717132ab7b4e2e361b07e1f78091c00253`, verifying
 the current integrity/reduction command and the 14-test CPU suite. This does not
 validate training or physics execution.
