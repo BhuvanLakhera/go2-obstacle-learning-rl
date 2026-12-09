@@ -1,3 +1,5 @@
+> **Historical predecessor — V1.1.0.** This Markdown file is retained as the predecessor snapshot associated with the immutable V1.1.0 release. The current report is V1.1.1; its archival PDF, full Markdown manuscript and supplementary package are available from [Zenodo](https://zenodo.org/records/23912532) (DOI: [10.5281/zenodo.23912532](https://doi.org/10.5281/zenodo.23912532)).
+
 # Experience Allocation and Acquisition–Retention Trade-offs in Blind Quadruped Obstacle Learning
 
 ## A Single-Seed Quadruped Reinforcement Learning Simulation Study

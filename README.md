@@ -1,9 +1,11 @@
 # Experience Allocation and Acquisition–Retention Trade-offs in Blind Quadruped Obstacle Learning
 
-**Bhuvan Lakhera and Deepan Muthirayan**
-Technical report · v1.1.0 · 2026
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23912532.svg)](https://doi.org/10.5281/zenodo.23912532)
 
-[Research overview and figures](https://bhuvanlakhera.github.io/projects/quadruped/evaluation.html) · [Technical report](TECHNICAL_REPORT.md)
+**Bhuvan Lakhera and Deepan Muthirayan**
+Technical report · v1.1.1 · 2026
+
+[Research overview and figures](https://bhuvanlakhera.github.io/projects/quadruped/evaluation.html) · [Latest report PDF and supplement (Zenodo)](https://zenodo.org/records/23912532) · [V1.1.0 predecessor Markdown](TECHNICAL_REPORT.md)
 
 **How should a blind quadruped divide its practice between walking and difficult
 climbs?** We compared two ways to sample training tasks and measured how each
@@ -97,12 +99,12 @@ covers the wider locomotion pipeline and physical robot experiments.
 The traversal detector scores completion in simulation. Independent contact or
 visual validation was unavailable, and additional training seeds are needed to
 measure learning reliability. A reward-OFF ablation and hardware-transfer
-evaluation remain open research questions. See the report for the full methods.
+evaluation remain open research questions. See the V1.1.1 report and complete companion package on [Zenodo](https://zenodo.org/records/23912532) for the full methods.
 
 **Bhuvan Lakhera and Deepan Muthirayan (2026).** *Experience Allocation and
 Acquisition–Retention Trade-offs in Blind Quadruped Obstacle Learning.*
-Technical report v1.1.0; not a peer-reviewed conference publication.
-[Original release](https://github.com/BhuvanLakhera/go2-obstacle-learning-rl/releases/tag/v1.1.0) ·
+Technical report v1.1.1; not a peer-reviewed conference publication. DOI: [10.5281/zenodo.23912532](https://doi.org/10.5281/zenodo.23912532).
+[Zenodo record and files](https://zenodo.org/records/23912532) · [Frozen V1.1.0 predecessor](https://github.com/BhuvanLakhera/go2-obstacle-learning-rl/releases/tag/v1.1.0) ·
 [CITATION.cff](CITATION.cff).
 
 The report, figures and numerical tables are available under **CC BY 4.0**; the
