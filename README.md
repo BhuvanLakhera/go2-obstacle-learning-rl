@@ -72,7 +72,8 @@ policy.
 
 ## Read the report and verify the published analysis
 
-- [Complete technical report](TECHNICAL_REPORT.md).
+- [Current technical report PDF and supplementary archive (V1.1.1)](https://doi.org/10.5281/zenodo.23912532).
+- [Historical V1.1.0 Markdown](TECHNICAL_REPORT.md).
 - [Reader's guide and CPU analysis checks](docs/READING_GUIDE.md).
 - [Original per-task results and figures](#figures).
 - [Policy identities](docs/POLICY_IDENTITY_MAPPING.md) and [related work](references.bib).

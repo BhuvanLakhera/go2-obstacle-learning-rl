@@ -1,6 +1,6 @@
 # Read the report and check its analysis
 
-The [technical report](../TECHNICAL_REPORT.md) explains the training comparison.
+The [current technical report (V1.1.1)](https://doi.org/10.5281/zenodo.23912532) explains the training comparison. The [V1.1.0 Markdown](../TECHNICAL_REPORT.md) is the preserved predecessor; use the Zenodo supplement for the complete V1.1.1 companion material.
 Read the completion, task-exposure and ordinary-locomotion figures together to
 understand where climbing improved and where walking changed. The tables also
 show results for individual terrains.

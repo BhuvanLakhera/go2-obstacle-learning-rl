@@ -3,10 +3,10 @@
 © 2026 Bhuvan Lakhera and Deepan Muthirayan.
 
 - **CC BY 4.0:** manuscript, Markdown report/reproduction documentation, figures
-  (figures/*.svg, figures/*.png), numerical tables (tables/*.csv), citation
+  (`figures/*.svg`, `figures/*.png`), numerical tables (`tables/*.csv`), citation
   material, release notes and authored provenance/verification metadata.
   Full legal text: [LICENSES/CC-BY-4.0.txt](LICENSES/CC-BY-4.0.txt).
-- **MIT:** included plotting and verification Python code (scripts/*.py).
+- **MIT:** included plotting and verification Python code (`scripts/*.py`).
   Full license and copyright notice: [LICENSES/MIT.txt](LICENSES/MIT.txt).
 - **Excluded:** original checkpoints, simulator/experiment source, robot assets,
   historical logs and internal research/approval records. None is bundled or
@@ -20,6 +20,14 @@ fonts retain their own licenses; no dependency or font binaries are bundled.
 
 Attribution for report material: Bhuvan Lakhera and Deepan Muthirayan,
 *Experience Allocation and Acquisition–Retention Trade-offs in Blind Quadruped
-Obstacle Learning*, Technical Report V1.1.1 (2026). DOI:
-https://doi.org/10.5281/zenodo.23912532. Identify modifications when reusing
-CC BY 4.0 material.
+Obstacle Learning*, Technical Report V1.1. Identify modifications when reusing
+CC BY 4.0 material. The approved authorship/licensing came from the authors'
+explicit release instructions; the original RC1 approval records remain unchanged.
+
+V4 additions: `tests/*.py` use the same MIT scope as `scripts/*.py`; the CPU
+workflow and requirements are reproducibility metadata under the documentation
+scope. No private research implementation is included by these additions.
+
+The current archival edition is Technical Report V1.1.1 (2026),
+[DOI: 10.5281/zenodo.23912532](https://doi.org/10.5281/zenodo.23912532).
+The file-scoped licenses above remain unchanged.
